@@ -12,7 +12,7 @@ import { useState } from "react";
 import { useWallet } from "./wallet-provider";
 
 export function WalletConnect() {
-  const { account, isConnecting, error, connectFreighter, connectEvm, disconnect } = useWallet();
+  const { account, isConnecting, error, connectFreighter, disconnect } = useWallet();
   const [copied, setCopied] = useState(false);
 
   function shorten(addr: string) {
@@ -56,7 +56,7 @@ export function WalletConnect() {
             onClick={copyAddress}
             title="Copy address"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-solana" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
         </div>
 
@@ -97,15 +97,9 @@ export function WalletConnect() {
 
   // ── Disconnected ──
   return (
-    <div className="flex gap-2">
-      <Button size="sm" onClick={connectFreighter} className="group">
-        <Wallet className="mr-2 h-4 w-4" />
-        <span>Freighter</span>
-      </Button>
-      <Button size="sm" variant="outline" onClick={connectEvm}>
-        <Wallet className="mr-2 h-4 w-4" />
-        <span>EVM</span>
-      </Button>
-    </div>
+    <Button size="sm" onClick={connectFreighter} className="group">
+      <Wallet className="mr-2 h-4 w-4" />
+      <span>Connect Freighter</span>
+    </Button>
   );
 }

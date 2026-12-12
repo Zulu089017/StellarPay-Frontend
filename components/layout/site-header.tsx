@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
@@ -24,7 +25,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold group">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-background/80 ring-1 ring-border/50 transition-shadow group-hover:shadow-lg group-hover:shadow-stellar/20">
-              <img src="/logo.svg" alt="StellarPay" className="h-5 w-5" />
+              <Image src="/logo.svg" alt="StellarPay" width={20} height={20} className="h-5 w-5" />
             </span>
             <span className="bg-gradient-to-r from-stellar to-polygon bg-clip-text text-transparent">StellarPay</span>
           </Link>
@@ -47,7 +48,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 md:flex">
           <WalletConnect />
           <Button asChild size="sm" variant="outline">
-            <a href="https://github.com/Zulu089017/DeFi-Lending-StellarPay" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/Zulu089017/StellarPay-Frontend" target="_blank" rel="noreferrer">GitHub</a>
           </Button>
         </div>
 

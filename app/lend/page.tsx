@@ -1,5 +1,6 @@
 import { SupplyCard } from "@/components/lending/supply-card";
 import { BorrowCard } from "@/components/lending/borrow-card";
+import { PositionCard } from "@/components/lending/position-card";
 import { MarketsTable } from "@/components/lending/markets-table";
 
 export default function LendPage() {
@@ -12,6 +13,9 @@ export default function LendPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <SupplyCard />
         <BorrowCard />
+      </div>
+      <div className="mt-6">
+        <PositionCard />
       </div>
       <div className="mt-10">
         <MarketsTable />

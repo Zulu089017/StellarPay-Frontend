@@ -7,7 +7,6 @@ import {
   Activity,
   ArrowDown,
   Check,
-  Star,
   TrendingUp,
   Lock,
   ChevronRight,
@@ -19,48 +18,42 @@ import { EventFeedPreview } from "@/components/events/event-feed-preview";
 import { StatsOverview } from "@/components/dashboard/stats-overview";
 import { LiveTicker } from "@/components/events/live-ticker";
 
-const chains = [
-  { name: "Stellar", color: "bg-stellar", text: "text-white" },
-  { name: "Ethereum", color: "bg-ethereum", text: "text-white" },
-  { name: "Polygon", color: "bg-polygon", text: "text-white" },
-  { name: "Solana", color: "bg-solana", text: "text-black" },
-];
 
 const features = [
   {
     icon: Waypoints,
-    title: "Cross-Chain Wrapping",
-    desc: "Lock tokens on Ethereum, Polygon or Solana and receive a Stellar-native wrapped asset in seconds. No bridges, no waiting.",
-    highlight: "Sub-5s finality",
+    title: "On-chain collateral vault",
+    desc: "Collateral is custodied by a Soroban vault contract. Positions, debt, and health factors are read directly from the chain.",
+    highlight: "Soroban",
   },
   {
     icon: Shield,
-    title: "Automated Liquidations",
-    desc: "Permissionless liquidation engine runs on Soroban. Positions are settled atomically — no liquidator bots needed.",
-    highlight: "100% on-chain",
+    title: "Automated liquidations",
+    desc: "Liquidations are permissionless and settled atomically on Soroban using the vault's liquidation threshold.",
+    highlight: "On-chain",
   },
   {
     icon: Zap,
-    title: "Sub-Cent Transactions",
-    desc: "Stellar's consensus enables fees of ~$0.000005 per transaction. Lend and borrow without worrying about gas costs.",
+    title: "Sub-cent transactions",
+    desc: "Stellar's consensus keeps fees near $0.000005 per transaction, so small positions remain economical.",
     highlight: "~$0.000005/tx",
   },
   {
     icon: TrendingUp,
-    title: "Dynamic Rate Model",
-    desc: "Kinked interest rate curves adjust automatically based on utilization. Suppliers earn more when demand is high.",
+    title: "Dynamic rate model",
+    desc: "A kinked interest-rate curve adjusts automatically with utilization. Suppliers earn more when demand is high.",
     highlight: "Adaptive rates",
   },
   {
     icon: Lock,
-    title: "Non-Custodial",
-    desc: "Assets are held in Soroban smart contracts, not by a centralized custodian. You maintain full control of your keys.",
+    title: "Non-custodial",
+    desc: "Assets are held in Soroban smart contracts, not by a centralized custodian. You keep control of your keys.",
     highlight: "Self-custody",
   },
   {
     icon: Activity,
-    title: "Real-Time Streaming",
-    desc: "Every cross-chain mint, lend, borrow, and liquidation is streamed via WebSocket to the dashboard and SDK.",
+    title: "Real-time streaming",
+    desc: "Indexed lending events are streamed over WebSocket to the dashboard, history, and SDK.",
     highlight: "Live events",
   },
 ];
@@ -68,62 +61,42 @@ const features = [
 const steps = [
   {
     step: "01",
-    title: "Connect Wallet",
-    desc: "Link your Freighter or any Stellar-compatible wallet to get started. One click, no KYC.",
+    title: "Connect Freighter",
+    desc: "Link your Freighter wallet on Stellar Testnet. No KYC, no sign-up.",
   },
   {
     step: "02",
-    title: "Bridge Assets",
-    desc: "Lock tokens on your source chain. The bridge attests the lock and mints wrapped assets on Stellar.",
+    title: "Supply collateral",
+    desc: "Deposit XLM or USDC into the Soroban collateral vault and start earning supply APY.",
   },
   {
     step: "03",
-    title: "Supply & Earn",
-    desc: "Deposit wrapped assets into lending pools. Earn dynamic yield based on utilization.",
+    title: "Borrow & leverage",
+    desc: "Borrow against your collateral at the pool's LTV limit, priced by the on-chain oracle.",
   },
   {
     step: "04",
-    title: "Borrow & Leverage",
-    desc: "Borrow against your supplied collateral. Use borrowed assets across the Stellar DeFi ecosystem.",
-  },
-];
-
-const stats = [
-  { value: "$12.4M", label: "Total Value Locked" },
-  { value: "47K+", label: "Total Users" },
-  { value: "3.2M", label: "Transactions" },
-  { value: "8", label: "Supported Chains" },
-];
-
-const testimonials = [
-  {
-    quote: "StellarPay's cross-chain wrapping is the fastest I've seen. Moving USDC from Ethereum to Stellar takes seconds, not minutes.",
-    author: "DeFi Builder",
-    role: "Protocol Developer",
-  },
-  {
-    quote: "The automated liquidation engine on Soroban is a game-changer. No more gas wars or MEV extraction during liquidations.",
-    author: "Security Researcher",
-    role: "Smart Contract Auditor",
+    title: "Repay & withdraw",
+    desc: "Repay debt and withdraw collateral at any time from the position panel.",
   },
 ];
 
 const faqs = [
   {
-    q: "What makes StellarPay different from other lending protocols?",
-    a: "StellarPay combines cross-chain asset wrapping with Stellar's sub-5-second finality and sub-cent transaction fees, creating the fastest and cheapest lending experience in DeFi.",
+    q: "What is StellarPay?",
+    a: "StellarPay is a Soroban lending protocol on Stellar Testnet. You supply collateral, borrow assets, and monitor health factors — every position and rate is read from deployed contracts.",
   },
   {
-    q: "How does the bridge work?",
-    a: "When you lock tokens on Ethereum/Polygon/Solana, our off-chain bridge middleware watches for the Lock event, collects Ed25519 signatures from attesters, and submits a mint transaction to the Soroban lending controller.",
+    q: "Is the bridge live?",
+    a: "No. The EVM bridge and attester set are not deployed on Stellar Testnet yet, so wrap and unwrap are disabled in the UI. Cross-chain support remains on the roadmap.",
   },
   {
     q: "Is the protocol audited?",
-    a: "The smart contracts are currently in development. A formal audit by a top-tier firm is planned before mainnet launch. See our security policy for details.",
+    a: "No formal third-party audit has been completed. The code is testnet software: do not use real funds or mainnet assets.",
   },
   {
     q: "What assets can I supply and borrow?",
-    a: "Initially: XLM, wETH, wUSDC, wSOL, and wMATIC. Additional assets can be added through governance proposals once the governance module is live.",
+    a: "The UI targets XLM and USDC on Stellar Testnet. Additional assets can only be enabled once they are configured in the lending pool and vault.",
   },
 ];
 
@@ -142,41 +115,29 @@ export default function Home() {
               <span className="h-2 w-2 animate-pulse-glow rounded-full bg-stellar" />
               Live on Stellar Testnet
               <span className="mx-1 text-border">|</span>
-              <Star className="h-3.5 w-3.5 text-solana" />
-              <span>v1.0.0-beta</span>
+              <span>Testnet preview</span>
             </div>
 
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
               The fastest way to{" "}
               <span className="text-gradient">lend and borrow</span>{" "}
-              across chains.
+              on Stellar.
             </h1>
             <p className="mt-6 text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              StellarPay wraps any token from any chain into a Stellar-native asset.
-              Supply, borrow, and earn with sub-cent fees and 5-second finality —
-              powered by Soroban smart contracts.
+              Supply collateral, borrow against it, and earn with sub-cent fees and
+              5-second finality — powered by Soroban smart contracts on Stellar Testnet.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="group h-12 px-8 text-base">
-                <Link href="/bridge">
-                  Start bridging
+                <Link href="/lend">
+                  Launch app
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 px-8 text-base">
                 <Link href="/dashboard">Explore dashboard</Link>
               </Button>
-            </div>
-
-            {/* Chain badges */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs text-muted-foreground">Available on:</span>
-              {chains.map((c) => (
-                <Badge key={c.name} variant="secondary" className={`${c.color} ${c.text} text-xs`}>
-                  {c.name}
-                </Badge>
-              ))}
             </div>
           </div>
 
@@ -188,20 +149,6 @@ export default function Home() {
 
       <LiveTicker />
 
-      {/* ── Stats Bar ── */}
-      <section className="border-b border-border/40 bg-card/30">
-        <div className="container py-10">
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <div className="text-3xl font-bold text-gradient sm:text-4xl">{s.value}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── How It Works ── */}
       <section className="border-b border-border/40 py-24">
         <div className="container">
@@ -210,7 +157,7 @@ export default function Home() {
               How it works
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Four simple steps to start lending and borrowing across chains.
+              Four simple steps to start lending and borrowing on Stellar Testnet.
             </p>
           </div>
 
@@ -236,7 +183,7 @@ export default function Home() {
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Built for cross-chain capital
+              Built for on-chain lending
             </h2>
             <p className="mt-4 text-muted-foreground">
               Every primitive you expect from a modern lending protocol, engineered for
@@ -262,56 +209,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Testimonials ── */}
-      <section className="border-b border-border/40 py-24">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Trusted by DeFi builders
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Hear from developers and auditors building on StellarPay.
-            </p>
-          </div>
-          <div className="mt-16 grid gap-8 sm:grid-cols-2">
-            {testimonials.map((t) => (
-              <Card key={t.author} className="relative overflow-hidden border-border/60">
-                <CardHeader>
-                  <div className="mb-3 flex gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-solana text-solana" />
-                    ))}
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                      {t.author[0]}
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium">{t.author}</div>
-                      <div className="text-xs text-muted-foreground">{t.role}</div>
-                    </div>
-                  </div>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Live Feed + CTA ── */}
       <section className="border-b border-border/40 py-24">
         <div className="container">
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                See every cross-chain mint, live.
+                See every lending action, live.
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Powered by the Horizon streaming API and our own indexer. Watch tokens leave
-                Ethereum and arrive on Stellar in real-time.
+                Powered by Stellar RPC and our own indexer. Watch supplies, borrows,
+                repayments, and liquidations land on-chain in real-time.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild>
@@ -359,17 +267,17 @@ export default function Home() {
                 Ready to start lending?
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Bridge your first asset in under 60 seconds. No KYC, no minimum deposit.
+                Supply your first asset on Stellar Testnet. No KYC, no minimum deposit.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button asChild size="lg" className="group h-12 px-8">
-                  <Link href="/bridge">
+                  <Link href="/lend">
                     Launch app
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="h-12 px-8">
-                  <Link href="/docs">Read the docs</Link>
+                  <Link href="/dashboard">View dashboard</Link>
                 </Button>
               </div>
               <div className="mt-6 flex items-center justify-center gap-4 text-xs text-muted-foreground">

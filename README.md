@@ -1,8 +1,9 @@
 # StellarPay Frontend
 
 Next.js dashboard for the StellarPay protocol: lending markets, positions,
-liquidations and the cross-chain bridge, with wallet connection and transaction
-signing.
+liquidations and transaction history, with Freighter wallet connection and
+transaction signing. The bridge UI is present but disabled until the EVM bridge
+and attester set are deployed.
 
 - Repository: `StellarPay-Frontend`
 - Framework: Next.js 14 (App Router) + TypeScript + TailwindCSS
@@ -17,7 +18,7 @@ imports.
 ## Quick start
 
 ```bash
-git clone https://github.com/ZuLu0890/StellarPay-Frontend.git
+git clone https://github.com/Zulu089017/StellarPay-Frontend.git
 cd StellarPay-Frontend
 npm ci
 cp .env.example .env.local      # then edit
@@ -29,7 +30,10 @@ The backend must be running for data: see the StellarPay-Backend repository
 
 ```
 GET  {NEXT_PUBLIC_API_URL}/v1/markets
+GET  {NEXT_PUBLIC_API_URL}/v1/stats
 GET  {NEXT_PUBLIC_API_URL}/v1/positions/:user
+GET  {NEXT_PUBLIC_API_URL}/v1/history/:user
+GET  {NEXT_PUBLIC_API_URL}/v1/liquidatable
 WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
 ```
 
@@ -38,7 +42,7 @@ WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
 | Variable                                 | Purpose                                                  |
 | ---------------------------------------- | -------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL`                    | Backend REST base URL (WebSocket URL is derived)         |
-| `NEXT_PUBLIC_STELLAR_RPC`                | Horizon endpoint (`https://horizon-testnet.stellar.org`) |
+| `NEXT_PUBLIC_STELLAR_RPC`                | Soroban RPC endpoint (`https://soroban-testnet.stellar.org`) |
 | `NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | `Test SDF Network ; September 2015`                      |
 | `NEXT_PUBLIC_STELLAR_CONTROLLER`         | Deployed `lending_controller` contract ID                |
 | `NEXT_PUBLIC_ETHEREUM_RPC` / `_BRIDGE`   | Source chain RPC + `Bridge` address (placeholder)        |
@@ -54,7 +58,7 @@ frontend does not read files from another repository at build time.
 
 ## The SDK dependency
 
-`@stellarpay/sdk` is installed from `vendor/stellarpay-sdk-0.1.0.tgz`, a packed
+`@stellarpay/sdk` is installed from `vendor/stellarpay-sdk-0.2.0.tgz`, a packed
 tarball of the SDK repository. This keeps the Vercel build self-contained: no
 VPN, no sibling checkout, no private registry.
 
@@ -69,7 +73,7 @@ npm test && npm run build
 ```
 
 When the SDK is published to npm, replace the `file:` entry with the version
-range (`"@stellarpay/sdk": "^0.1.0"`) and remove `vendor/`.
+range (`"@stellarpay/sdk": "^0.2.0"`) and remove `vendor/`.
 
 ## Scripts
 
@@ -118,8 +122,9 @@ tests/          vitest component tests
 
 - No hosted deployment: the project has no domain or Vercel project yet.
 - No EVM `Bridge` is deployed, so the bridge UI cannot complete a wrap.
-- Liquidation is priced in raw token units on-chain (known contract defect) —
-  the UI reflects protocol state, it does not correct it.
+- The contracts deployed on Testnet were built before the liquidation
+  threshold fix in the current source tree; on-chain behaviour does not yet
+  match the source until the contracts are redeployed.
 
 ## Contributing
 

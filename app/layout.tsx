@@ -11,33 +11,33 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://stellar-payment-gateway.xyz"),
   title: {
-    default: "StellarPay — Cross-Chain Lending on Stellar",
+    default: "StellarPay — Lending on Stellar",
     template: "%s | StellarPay",
   },
   description:
-    "Wrap tokens from any chain and lend on Stellar. Real-time cross-chain settlement, automated liquidations, sub-cent fees, 5-second finality.",
+    "Supply collateral, borrow against it, and track positions on Stellar Testnet. Soroban smart contracts, sub-cent fees, 5-second finality.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "StellarPay",
-    title: "StellarPay — Cross-Chain Lending on Stellar",
+    title: "StellarPay — Lending on Stellar",
     description:
-      "The fastest way to lend and borrow across chains. Sub-5-second finality on Stellar. Wrap, supply, borrow, earn.",
+      "The fastest way to lend and borrow on Stellar. Supply, borrow, and monitor positions on Testnet.",
     images: [
       {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "StellarPay — Cross-chain lending settled on Stellar",
+        alt: "StellarPay — Lending settled on Stellar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "StellarPay — Cross-Chain Lending on Stellar",
+    title: "StellarPay — Lending on Stellar",
     description:
-      "Wrap tokens from any chain and lend on Stellar. Sub-5s finality, sub-cent fees.",
+      "Supply, borrow, and monitor positions on Stellar Testnet. Sub-5s finality, sub-cent fees.",
     images: ["/twitter-card.svg"],
     creator: "@stellar_pay",
   },
@@ -59,8 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <div className="container flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
                 <p>© 2026 StellarPay. Built on Stellar.</p>
                 <p>
-                  Powered by Soroban · Horizon ·{" "}
-                  <a className="hover:text-primary" href="https://github.com/Zulu089017/DeFi-Lending-StellarPay">GitHub</a>
+                  Powered by Soroban · Stellar Testnet ·{" "}
+                  <a className="hover:text-primary" href="https://github.com/Zulu089017/StellarPay-Frontend">GitHub</a>
                 </p>
               </div>
             </footer>

@@ -15,24 +15,26 @@ export default function BridgePage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Card>
             <CardHeader className="pb-2">
-              <CardDescription>Average bridge time</CardDescription>
-              <CardTitle className="text-2xl">~45s</CardTitle>
+              <CardDescription>Bridge status</CardDescription>
+              <CardTitle className="text-2xl">Not deployed</CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">Source confirmation + Stellar finality</CardContent>
+            <CardContent className="text-xs text-muted-foreground">
+              No EVM bridge or attester set is live on Stellar Testnet.
+            </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Bridge fee</CardDescription>
-              <CardTitle className="text-2xl">0.10%</CardTitle>
+              <CardTitle className="text-2xl">—</CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">Paid in wTKN at mint time</CardContent>
+            <CardContent className="text-xs text-muted-foreground">Set by the bridge contract when deployed</CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardDescription>Supported chains</CardDescription>
-              <CardTitle className="text-2xl">3</CardTitle>
+              <CardDescription>Target chains</CardDescription>
+              <CardTitle className="text-2xl">2</CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">Ethereum · Polygon · Solana</CardContent>
+            <CardContent className="text-xs text-muted-foreground">Ethereum · Polygon (planned)</CardContent>
           </Card>
         </div>
       </div>

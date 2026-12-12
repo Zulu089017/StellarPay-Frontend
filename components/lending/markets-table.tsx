@@ -1,13 +1,33 @@
 "use client";
 import { useMarkets } from "@/lib/hooks/use-spg";
-import { formatNumber } from "@/lib/utils";
+import { formatToken } from "@/lib/stellar/client";
 import { TrendingUp, TrendingDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function MarketsTable() {
-  const markets = useMarkets();
-  if (!markets.length) {
+  const { markets, loading, error, reload } = useMarkets();
+
+  if (loading && markets.length === 0) {
     return <div className="text-sm text-muted-foreground">Loading markets…</div>;
   }
+  if (error) {
+    return (
+      <div className="flex items-center gap-3 text-sm text-danger" role="alert">
+        <span>Could not load markets: {error}</span>
+        <Button size="sm" variant="outline" onClick={reload}>
+          Retry
+        </Button>
+      </div>
+    );
+  }
+  if (markets.length === 0) {
+    return (
+      <div className="text-sm text-muted-foreground">
+        No lending activity has been indexed yet. Supply collateral to create the first market.
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
@@ -25,8 +45,12 @@ export function MarketsTable() {
           {markets.map((m) => (
             <tr key={m.asset} className="transition-colors hover:bg-accent/5">
               <td className="px-3 py-3 font-medium">{m.asset}</td>
-              <td className="px-3 py-3 text-right font-mono">${formatNumber(m.totalSupply)}</td>
-              <td className="px-3 py-3 text-right font-mono">${formatNumber(m.totalBorrow)}</td>
+              <td className="px-3 py-3 text-right font-mono">
+                {formatToken(m.totalSupply)} {m.asset}
+              </td>
+              <td className="px-3 py-3 text-right font-mono">
+                {formatToken(m.totalBorrow)} {m.asset}
+              </td>
               <td className="px-3 py-3 text-right">
                 <UtilizationBar value={m.utilization} />
               </td>

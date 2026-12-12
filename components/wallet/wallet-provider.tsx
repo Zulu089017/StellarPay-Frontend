@@ -37,7 +37,10 @@ export interface WalletState {
   connectFreighter: () => Promise<void>;
   connectEvm: () => Promise<void>;
   disconnect: () => void;
-  signTransaction: (_xdr: string) => Promise<string>;
+  signTransaction: (
+    xdr: string,
+    opts?: { networkPassphrase?: string; address?: string },
+  ) => Promise<string>;
   getNetwork: () => Promise<Network>;
 }
 
@@ -74,7 +77,9 @@ function restore(): WalletAccount | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed.kind === "freighter" && parsed.publicKey) return parsed;
+    if (parsed.kind === "freighter" && parsed.publicKey && parsed.network === "testnet") {
+      return parsed;
+    }
     if (parsed.kind === "ethereum" && parsed.address) return parsed;
     return null;
   } catch {
@@ -82,14 +87,27 @@ function restore(): WalletAccount | null {
   }
 }
 
+function unwrap<T>(value: T | { [k: string]: unknown }, key: string): T {
+  if (value && typeof value === "object" && key in (value as object)) {
+    return (value as Record<string, unknown>)[key] as T;
+  }
+  return value as T;
+}
+
 // ---------------------------------------------------------------------------
 // Provider
 // ---------------------------------------------------------------------------
 
 export function WalletProvider({ children }: { children: ReactNode }) {
-  const [account, setAccount] = useState<WalletAccount | null>(restore);
+  // Restore after mount: localStorage is unavailable during SSR and reading it
+  // in the useState initializer causes a hydration mismatch.
+  const [account, setAccount] = useState<WalletAccount | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAccount(restore());
+  }, []);
 
   // ── Freighter ─────────────────────────────────────────────────────
 
@@ -100,13 +118,16 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       const api = (window as any).freighterApi;
       if (!api) throw new Error("Freighter wallet not detected. Please install the Freighter extension.");
 
-      await api.setAllowed();
-      const publicKey: string = await api.getPublicKey();
+      if (api.setAllowed) await api.setAllowed();
+      const publicKey = unwrap<string>(await api.getPublicKey(), "publicKey");
       if (!publicKey) throw new Error("Failed to retrieve public key from Freighter.");
 
-      const network: Network = await api.isConnected()
-        ? "mainnet"
-        : "testnet";
+      const rawNetwork = api.getNetwork ? await api.getNetwork() : "TESTNET";
+      const networkName = String(unwrap<string>(rawNetwork, "network") ?? rawNetwork);
+      const network: Network = /PUBLIC|MAINNET/i.test(networkName) ? "mainnet" : "testnet";
+      if (network !== "testnet") {
+        throw new Error("StellarPay is deployed on Stellar Testnet only. Switch Freighter to Testnet.");
+      }
 
       const acc: StellarAccount = { kind: "freighter", publicKey, network };
       setAccount(acc);
@@ -160,7 +181,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   // ── Sign transaction (Freighter) ──────────────────────────────────
 
   const signTransaction = useCallback(
-    async (xdr: string): Promise<string> => {
+    async (
+      xdr: string,
+      opts?: { networkPassphrase?: string; address?: string },
+    ): Promise<string> => {
       if (!account || account.kind !== "freighter") {
         throw new Error("Freighter wallet not connected.");
       }
@@ -169,11 +193,20 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         throw new Error("Freighter signTransaction not available.");
       }
       const result = await api.signTransaction(xdr, {
-        network: account.network === "mainnet"
-          ? "PUBLIC"
-          : "TESTNET",
+        network: account.network === "mainnet" ? "PUBLIC" : "TESTNET",
+        networkPassphrase:
+          opts?.networkPassphrase ??
+          (account.network === "mainnet"
+            ? "Public Global Stellar Network ; September 2015"
+            : "Test SDF Network ; September 2015"),
+        address: opts?.address ?? account.publicKey,
       });
-      return result as string;
+      const signed = unwrap<string>(result, "signedTxXdr");
+      if (!signed) {
+        const msg = unwrap<string>(result, "error");
+        throw new Error(msg || "Freighter did not return a signed transaction.");
+      }
+      return signed;
     },
     [account],
   );
@@ -183,8 +216,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const getNetwork = useCallback(async (): Promise<Network> => {
     const api = (window as any).freighterApi;
     if (!api?.getNetwork) return "testnet";
-    const net: string = await api.getNetwork();
-    return net === "PUBLIC" ? "mainnet" : "testnet";
+    const raw = await api.getNetwork();
+    const net = String(unwrap<string>(raw, "network") ?? raw);
+    return /PUBLIC|MAINNET/i.test(net) ? "mainnet" : "testnet";
   }, []);
 
   // ── Effects ───────────────────────────────────────────────────────
