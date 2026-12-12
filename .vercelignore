@@ -1,8 +1,6 @@
-../../contracts
-../../node_modules
-../../services
-../../infra
-../../.git
-../../packages/*/node_modules
-../../apps/*/node_modules
-../../target
+node_modules
+.next
+coverage
+.git
+.github
+*.log

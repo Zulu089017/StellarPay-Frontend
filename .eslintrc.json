@@ -1,7 +1,9 @@
 {
-  "extends": ["next/core-web-vitals", "../../.eslintrc.json"],
+  "root": true,
+  "extends": ["next/core-web-vitals"],
   "rules": {
     "@next/next/no-img-element": "warn",
     "react/no-unescaped-entities": "off"
-  }
+  },
+  "ignorePatterns": ["node_modules", ".next", "dist"]
 }

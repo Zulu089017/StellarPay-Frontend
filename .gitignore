@@ -1,1 +1,20 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
 .vercel
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs / OS
+*.log
+.DS_Store
+.idea/
+.vscode/

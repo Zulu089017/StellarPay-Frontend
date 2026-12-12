@@ -1,67 +1,130 @@
-# StellarPay — Dashboard
+# StellarPay Frontend
 
-A Next.js 14 dashboard for the StellarPay protocol. Real-time cross-chain bridge
-activity, lending markets, positions, and liquidation monitor.
+Next.js dashboard for the StellarPay protocol: lending markets, positions,
+liquidations and the cross-chain bridge, with wallet connection and transaction
+signing.
 
-## Features
+- Repository: `StellarPay-Frontend`
+- Framework: Next.js 14 (App Router) + TypeScript + TailwindCSS
+- License: Apache-2.0
+- Deploys to: Vercel (root directory = repository root)
 
-- 📊 Live cross-chain event feed (wraps, unwraps, liquidations) via WebSocket
-- 🌉 One-click wrap from any supported source chain
-- 🏦 Supply / borrow / withdraw / repay
-- 💥 Liquidation monitor with health-factor visualization
-- 📈 Per-market APY and utilization charts
-- 🔌 Wallet connect (Freighter for Stellar; WalletConnect for EVM)
+This repository contains the UI only. It reads data from the
+**StellarPay-Backend** API and signs transactions against the deployed **Soroban
+contracts**. It depends on **`@stellarpay/sdk`**, the only StellarPay package it
+imports.
 
 ## Quick start
 
 ```bash
-pnpm install
-cp .env.example .env.local
-pnpm dev
+git clone https://github.com/ZuLu0890/StellarPay-Frontend.git
+cd StellarPay-Frontend
+npm ci
+cp .env.example .env.local      # then edit
+npm run dev                     # http://localhost:3000
 ```
 
-Then open http://localhost:3000.
+The backend must be running for data: see the StellarPay-Backend repository
+(`npm run dev:api` → http://localhost:4000). The dashboard calls:
 
-## Stack
+```
+GET  {NEXT_PUBLIC_API_URL}/v1/markets
+GET  {NEXT_PUBLIC_API_URL}/v1/positions/:user
+WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
+```
 
-- **Next.js 14** (App Router, RSC, Server Actions)
-- **TypeScript**
-- **TailwindCSS** + **shadcn/ui**
-- **Zustand** for client state
-- **TanStack Query** for server state
-- **@stellar/stellar-sdk** + **@stellar-payment-gateway/sdk** + **ethers**
-- **Recharts** for charts
-- **Framer Motion** for animations
+## Environment variables
+
+| Variable                                 | Purpose                                                  |
+| ---------------------------------------- | -------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`                    | Backend REST base URL (WebSocket URL is derived)         |
+| `NEXT_PUBLIC_STELLAR_RPC`                | Horizon endpoint (`https://horizon-testnet.stellar.org`) |
+| `NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | `Test SDF Network ; September 2015`                      |
+| `NEXT_PUBLIC_STELLAR_CONTROLLER`         | Deployed `lending_controller` contract ID                |
+| `NEXT_PUBLIC_ETHEREUM_RPC` / `_BRIDGE`   | Source chain RPC + `Bridge` address (placeholder)        |
+| `NEXT_PUBLIC_POLYGON_RPC` / `_BRIDGE`    | Same, Polygon                                            |
+
+Only `NEXT_PUBLIC_*` values reach the browser. **Never put a secret key in a
+`NEXT_PUBLIC_*` variable.** Wallet keys stay in the wallet extension.
+
+The current contract ID is the 2026-11-04 testnet deployment
+(`CDEVH2BOD4SMPNEORPO33A47PWN6A2IBAUETSF6U4XJ6FZ7IMMVMYZUI`). To change it,
+update this repo's env and the contract records in StellarPay-Contracts; the
+frontend does not read files from another repository at build time.
+
+## The SDK dependency
+
+`@stellarpay/sdk` is installed from `vendor/stellarpay-sdk-0.1.0.tgz`, a packed
+tarball of the SDK repository. This keeps the Vercel build self-contained: no
+VPN, no sibling checkout, no private registry.
+
+Refresh it after an SDK change:
+
+```bash
+cd ../StellarPay-SDK && npm run build && cd ../StellarPay-Frontend
+npm run vendor:sdk          # writes vendor/stellarpay-sdk-<version>.tgz
+# update the "file:" path in package.json if the version changed
+npm install
+npm test && npm run build
+```
+
+When the SDK is published to npm, replace the `file:` entry with the version
+range (`"@stellarpay/sdk": "^0.1.0"`) and remove `vendor/`.
+
+## Scripts
+
+```bash
+npm run dev          # next dev
+npm run build        # next build
+npm start            # next start
+npm run typecheck    # tsc --noEmit
+npm run lint         # next lint
+npm test             # vitest (jsdom)
+```
+
+## Deploy to Vercel
+
+1. Create the Vercel project from this repository.
+2. Root directory: **repository root** (this repo _is_ the app).
+3. Build command: `npm run build` (already set in `vercel.json`).
+4. Install command: `npm ci` (already set in `vercel.json`).
+5. Add the environment variables from `.env.example` in the Vercel dashboard,
+   with `NEXT_PUBLIC_API_URL` pointing at the deployed backend.
+6. Deploy. Then check `https://<deployment>/` renders and
+   `https://<deployment>/.well-known/stellar.toml` is served with
+   `Access-Control-Allow-Origin: *`.
+
+No Vercel project is created by this repository. Nothing is claimed as deployed
+until a URL answers.
+
+## Docker
+
+```bash
+docker build -t stellarpay-frontend:0.1.0 .
+docker run -p 3000:3000 --env-file .env.local stellarpay-frontend:0.1.0
+```
 
 ## Layout
 
 ```
-apps/web/
-├── app/
-│   ├── (marketing)/
-│   │   └── page.tsx                # landing
-│   ├── (app)/
-│   │   ├── dashboard/page.tsx
-│   │   ├── services/payment/page.tsx
-│   │   ├── lend/page.tsx
-│   │   └── liquidations/page.tsx
-│   ├── layout.tsx
-│   ├── globals.css
-│   └── api/                        # route handlers (proxies to /api)
-├── components/
-│   ├── ui/                         # shadcn primitives
-│   ├── services/payment/                     # BridgeWidget, ChainPicker
-│   ├── lending/                    # SupplyCard, BorrowCard, MarketTable
-│   ├── events/                     # EventFeed
-│   └── layout/                     # Header, Footer, Sidebar
-├── lib/
-│   ├── stellar/
-│   ├── hooks/
-│   ├── stores/
-│   └── utils/
-├── public/
-├── tailwind.config.ts
-├── next.config.js
-├── package.json
-└── tsconfig.json
+app/            App Router pages: dashboard, lend, bridge, liquidations, history
+components/     ui/, lending/, bridge/, events/, wallet/, layout/
+lib/            stellar helpers, hooks, utils
+public/         assets + .well-known/stellar.toml (SEP-0001)
+tests/          vitest component tests
 ```
+
+## Known limitations
+
+- No hosted deployment: the project has no domain or Vercel project yet.
+- No EVM `Bridge` is deployed, so the bridge UI cannot complete a wrap.
+- Liquidation is priced in raw token units on-chain (known contract defect) —
+  the UI reflects protocol state, it does not correct it.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## License
+
+Apache-2.0 — see [`LICENSE`](LICENSE).

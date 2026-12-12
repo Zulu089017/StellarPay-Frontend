@@ -1,17 +1,27 @@
 {
-  "name": "@stellar-payment-gateway/dashboard",
+  "name": "@stellarpay/frontend",
   "version": "0.1.0",
   "private": true,
+  "description": "StellarPay dashboard: lending, liquidations and cross-chain bridge UI",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZuLu0890/StellarPay-Frontend.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "vendor:sdk": "npm pack ../StellarPay-SDK --pack-destination vendor"
   },
   "dependencies": {
-    "@stellar-payment-gateway/sdk": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.1",
     "@radix-ui/react-dropdown-menu": "^2.1.1",
     "@radix-ui/react-progress": "^1.1.0",
@@ -19,6 +29,7 @@
     "@radix-ui/react-tabs": "^1.1.21",
     "@radix-ui/react-toast": "^1.2.1",
     "@stellar/stellar-sdk": "^16.2.0",
+    "@stellarpay/sdk": "file:vendor/stellarpay-sdk-0.1.0.tgz",
     "@tanstack/react-query": "^5.51.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
@@ -44,6 +55,7 @@
     "eslint-config-next": "14.2.4",
     "jsdom": "^24.1.1",
     "postcss": "^8.4.39",
+    "prettier": "^3.3.3",
     "tailwindcss": "^3.4.6",
     "typescript": "^5.5.3",
     "vitest": "^2.0.4"

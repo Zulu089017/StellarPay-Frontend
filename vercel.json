@@ -1,5 +1,6 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm --filter @stellar-payment-gateway/sdk build && cd apps/web && next build"
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build"
 }
