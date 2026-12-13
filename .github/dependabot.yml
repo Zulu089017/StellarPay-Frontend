@@ -22,6 +22,12 @@ updates:
       - dependency-name: "eslint-config-next"
         update-types: ["version-update:semver-major"]
 
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
   # Keep GitHub Actions pinned but current (CodeQL, checkout, setup-node).
   - package-ecosystem: "github-actions"
     directory: "/"
