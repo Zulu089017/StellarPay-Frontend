@@ -6,9 +6,12 @@ transaction signing. The bridge UI is present but disabled until the EVM bridge
 and attester set are deployed.
 
 - Repository: `StellarPay-Frontend`
-- Framework: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + TailwindCSS
+- Framework: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript +
+  TailwindCSS
 - License: Apache-2.0
-- Deploys to: Vercel (root directory = repository root)
+- Deployment target: Vercel (root directory = repository root; no project
+  created yet)
+- Status: **testnet, pre-audit**, no hosted deployment, bridge UI disabled
 
 This repository contains the UI only. It reads data from the
 **StellarPay-Backend** API and signs transactions against the deployed **Soroban
@@ -39,16 +42,16 @@ WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
 
 ## Environment variables
 
-| Variable                                 | Purpose                                                  |
-| ---------------------------------------- | -------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                   | Public URL of the site (canonical and social metadata). Falls back to the Vercel URL |
-| `NEXT_PUBLIC_API_URL`                    | Backend REST base URL (WebSocket URL is derived)         |
-| `NEXT_PUBLIC_STELLAR_RPC`                | Soroban JSON-RPC endpoint (`https://soroban-testnet.stellar.org`) |
+| Variable                                 | Purpose                                                                                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                   | Public URL of the site (canonical and social metadata). Falls back to the Vercel URL                                      |
+| `NEXT_PUBLIC_API_URL`                    | Backend REST base URL (WebSocket URL is derived)                                                                          |
+| `NEXT_PUBLIC_STELLAR_RPC`                | Soroban JSON-RPC endpoint (`https://soroban-testnet.stellar.org`)                                                         |
 | `NEXT_PUBLIC_HORIZON_URL`                | Horizon endpoint for accounts and trustlines (`https://horizon-testnet.stellar.org`). Not the same service as Soroban RPC |
-| `NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | `Test SDF Network ; September 2015`                      |
-| `NEXT_PUBLIC_STELLAR_CONTROLLER`         | Deployed `lending_controller` contract ID                |
-| `NEXT_PUBLIC_ETHEREUM_RPC` / `_BRIDGE`   | Source chain RPC + `Bridge` address (placeholder)        |
-| `NEXT_PUBLIC_POLYGON_RPC` / `_BRIDGE`    | Same, Polygon                                            |
+| `NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | `Test SDF Network ; September 2015`                                                                                       |
+| `NEXT_PUBLIC_STELLAR_CONTROLLER`         | Deployed `lending_controller` contract ID                                                                                 |
+| `NEXT_PUBLIC_ETHEREUM_RPC` / `_BRIDGE`   | Source chain RPC + `Bridge` address (placeholder)                                                                         |
+| `NEXT_PUBLIC_POLYGON_RPC` / `_BRIDGE`    | Same, Polygon                                                                                                             |
 
 Only `NEXT_PUBLIC_*` values reach the browser. **Never put a secret key in a
 `NEXT_PUBLIC_*` variable.** Wallet keys stay in the wallet extension.
@@ -89,7 +92,7 @@ npm run build        # next build
 npm start            # next start
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint . (flat config)
-npm test             # vitest (jsdom)
+npm test             # vitest (jsdom, 28 tests)
 ```
 
 ## Deploy to Vercel
@@ -117,9 +120,9 @@ docker build -t stellarpay-frontend:0.1.0 \
 docker run -p 3000:3000 stellarpay-frontend:0.1.0
 ```
 
-`NEXT_PUBLIC_*` values are baked into the client bundle by `next build`, so
-they must be passed as build args; `docker run --env-file` cannot change them.
-The CSP is also generated at build time from the same values.
+`NEXT_PUBLIC_*` values are baked into the client bundle by `next build`, so they
+must be passed as build args; `docker run --env-file` cannot change them. The
+CSP is also generated at build time from the same values.
 
 ## Layout
 
@@ -139,9 +142,13 @@ tests/          vitest component tests
 - `/.well-known/stellar.toml` is the only cross-origin resource, and only that
   path gets `Access-Control-Allow-Origin: *`.
 - CI runs typecheck, lint, tests, build, `npm audit --audit-level=high`, and
-  CodeQL scanning. Dependabot opens grouped security updates weekly.
-- Dependency state: Next.js 16.5.1 / React 19.3.1 / Vitest 5; `npm audit` reports
-  **0 vulnerabilities** as of 2026-12-13.
+  CodeQL scanning. Dependabot opens grouped security updates weekly and tracks
+  the Docker base image.
+- Dependency state: Next.js 16.5.1 / React 19.3.1 / Vitest 5; `npm audit`
+  reports **0 vulnerabilities** as of 2026-12-13.
+- Report vulnerabilities through [`SECURITY.md`](SECURITY.md), not public
+  issues. Community participation follows
+  [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Known limitations
 
@@ -149,7 +156,10 @@ tests/          vitest component tests
 - No EVM `Bridge` is deployed, so the bridge UI cannot complete a wrap.
 - The Testnet contracts were built from the 2026-11-04 snapshot (soroban-sdk
   27.0.6). The current source pins 29.0.1, so on-chain behaviour may differ
-  until an authorized redeploy; see `StellarPay-Contracts/DEPLOYMENTS.md`.
+  until an authorized redeploy; parity is **0/6** today. See
+  [`StellarPay-Documentation/DEPLOYMENTS.md`](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/DEPLOYMENTS.md)
+  and
+  [`release-checklist.md`](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/release-checklist.md).
 
 ## Contributing
 
