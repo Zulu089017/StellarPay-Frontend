@@ -6,7 +6,7 @@ transaction signing. The bridge UI is present but disabled until the EVM bridge
 and attester set are deployed.
 
 - Repository: `StellarPay-Frontend`
-- Framework: Next.js 14 (App Router) + TypeScript + TailwindCSS
+- Framework: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + TailwindCSS
 - License: Apache-2.0
 - Deploys to: Vercel (root directory = repository root)
 
@@ -64,7 +64,7 @@ frontend does not read files from another repository at build time.
 
 ## The SDK dependency
 
-`@stellarpay/sdk` is installed from `vendor/stellarpay-sdk-0.2.0.tgz`, a packed
+`@stellarpay/sdk` is installed from `vendor/stellarpay-sdk-0.3.0.tgz`, a packed
 tarball of the SDK repository. This keeps the Vercel build self-contained: no
 VPN, no sibling checkout, no private registry.
 
@@ -79,7 +79,7 @@ npm test && npm run build
 ```
 
 When the SDK is published to npm, replace the `file:` entry with the version
-range (`"@stellarpay/sdk": "^0.2.0"`) and remove `vendor/`.
+range (`"@stellarpay/sdk": "^0.3.0"`) and remove `vendor/`.
 
 ## Scripts
 
@@ -88,7 +88,7 @@ npm run dev          # next dev
 npm run build        # next build
 npm start            # next start
 npm run typecheck    # tsc --noEmit
-npm run lint         # next lint
+npm run lint         # eslint . (flat config)
 npm test             # vitest (jsdom)
 ```
 
@@ -110,9 +110,16 @@ until a URL answers.
 ## Docker
 
 ```bash
-docker build -t stellarpay-frontend:0.1.0 .
-docker run -p 3000:3000 --env-file .env.local stellarpay-frontend:0.1.0
+docker build -t stellarpay-frontend:0.1.0 \
+  --build-arg NEXT_PUBLIC_API_URL=https://api.example.com \
+  --build-arg NEXT_PUBLIC_STELLAR_CONTROLLER=CDEVH2BOD4SMPNEORPO33A47PWN6A2IBAUETSF6U4XJ6FZ7IMMVMYZUI \
+  .
+docker run -p 3000:3000 stellarpay-frontend:0.1.0
 ```
+
+`NEXT_PUBLIC_*` values are baked into the client bundle by `next build`, so
+they must be passed as build args; `docker run --env-file` cannot change them.
+The CSP is also generated at build time from the same values.
 
 ## Layout
 
@@ -131,18 +138,18 @@ tests/          vitest component tests
   The CSP allow-list comes from the `NEXT_PUBLIC_*` URLs at build time.
 - `/.well-known/stellar.toml` is the only cross-origin resource, and only that
   path gets `Access-Control-Allow-Origin: *`.
-- CI runs typecheck, lint, tests, build, dependency review on pull requests, and
+- CI runs typecheck, lint, tests, build, `npm audit --audit-level=high`, and
   CodeQL scanning. Dependabot opens grouped security updates weekly.
-- Run `npm audit --omit=dev` before a release. Known open item: the Next.js 14
-  line has advisories that need a planned upgrade to Next 16.
+- Dependency state: Next.js 16.5.1 / React 19.3.1 / Vitest 5; `npm audit` reports
+  **0 vulnerabilities** as of 2026-12-13.
 
 ## Known limitations
 
 - No hosted deployment: the project has no domain or Vercel project yet.
 - No EVM `Bridge` is deployed, so the bridge UI cannot complete a wrap.
-- The contracts deployed on Testnet were built before the liquidation
-  threshold fix in the current source tree; on-chain behaviour does not yet
-  match the source until the contracts are redeployed.
+- The Testnet contracts were built from the 2026-11-04 snapshot (soroban-sdk
+  27.0.6). The current source pins 29.0.1, so on-chain behaviour may differ
+  until an authorized redeploy; see `StellarPay-Contracts/DEPLOYMENTS.md`.
 
 ## Contributing
 

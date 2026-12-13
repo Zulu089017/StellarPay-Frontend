@@ -3,11 +3,10 @@ import { defineConfig } from "vitest/config";
 import path from "path";
 
 export default defineConfig({
-  // Frontend uses the automatic JSX runtime (see tsconfig `jsx: preserve`
-  // + Next.js). Vitest/esbuild must use the same transform or component
-  // tests fail with "React is not defined".
-  esbuild: {
-    jsx: "automatic",
+  // Next's tsconfig already sets `jsx: react-jsx`; keep the test transform
+  // aligned with the automatic runtime.
+  oxc: {
+    jsx: { runtime: "automatic" },
   },
   test: {
     globals: true,

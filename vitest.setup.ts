@@ -2,7 +2,7 @@
 // Global mocks and polyfills for jsdom environment.
 
 import { vi } from "vitest";
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // Mock Next.js navigation hooks for component testing
 vi.mock("next/navigation", () => ({
@@ -21,7 +21,6 @@ vi.mock("next/navigation", () => ({
 // Mock next/image for component testing
 vi.mock("next/image", () => ({
   default: ({ src, alt, ...props }: any) => {
-    // eslint-disable-next-line @next/next/no-img-element
     return { type: "img", props: { src, alt, ...props } };
   },
 }));

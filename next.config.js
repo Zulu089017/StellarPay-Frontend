@@ -87,10 +87,11 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  experimental: {
-    serverActions: { bodySizeLimit: "2mb" },
-  },
   transpilePackages: ["@stellarpay/sdk"],
+  // Turbopack is the default bundler in Next 16. The SDK targets browsers; if
+  // a dependency pulls a Node-only builtin, alias it here (resolveAlias)
+  // rather than falling back to webpack.
+  turbopack: {},
   async headers() {
     return [
       {
@@ -109,10 +110,6 @@ const nextConfig = {
         ],
       },
     ];
-  },
-  webpack: (config) => {
-    config.resolve.fallback = { ...config.resolve.fallback, fs: false };
-    return config;
   },
 };
 
