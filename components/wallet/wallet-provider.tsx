@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -116,7 +109,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setError(null);
     try {
       const api = (window as any).freighterApi;
-      if (!api) throw new Error("Freighter wallet not detected. Please install the Freighter extension.");
+      if (!api)
+        throw new Error("Freighter wallet not detected. Please install the Freighter extension.");
 
       if (api.setAllowed) await api.setAllowed();
       const publicKey = unwrap<string>(await api.getPublicKey(), "publicKey");
@@ -126,7 +120,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       const networkName = String(unwrap<string>(rawNetwork, "network") ?? rawNetwork);
       const network: Network = /PUBLIC|MAINNET/i.test(networkName) ? "mainnet" : "testnet";
       if (network !== "testnet") {
-        throw new Error("StellarPay is deployed on Stellar Testnet only. Switch Freighter to Testnet.");
+        throw new Error(
+          "StellarPay is deployed on Stellar Testnet only. Switch Freighter to Testnet.",
+        );
       }
 
       const acc: StellarAccount = { kind: "freighter", publicKey, network };

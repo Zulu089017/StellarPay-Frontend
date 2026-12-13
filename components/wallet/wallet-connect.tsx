@@ -1,13 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Wallet,
-  LogOut,
-  Copy,
-  Check,
-  Loader2,
-} from "lucide-react";
+import { Wallet, LogOut, Copy, Check, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useWallet } from "./wallet-provider";
 
@@ -56,7 +50,11 @@ export function WalletConnect() {
             onClick={copyAddress}
             title="Copy address"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? (
+              <Check className="h-3.5 w-3.5 text-success" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" />
+            )}
           </button>
         </div>
 

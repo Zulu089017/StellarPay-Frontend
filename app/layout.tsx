@@ -8,8 +8,18 @@ import { Toaster } from "@/components/ui/toaster";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
+// Only set NEXT_PUBLIC_SITE_URL to a domain this project controls. Without it
+// we fall back to the deployment URL, which is always reachable.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stellar-payment-gateway.xyz"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "StellarPay — Lending on Stellar",
     template: "%s | StellarPay",
@@ -26,7 +36,7 @@ export const metadata: Metadata = {
       "The fastest way to lend and borrow on Stellar. Supply, borrow, and monitor positions on Testnet.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "StellarPay — Lending settled on Stellar",
@@ -38,12 +48,13 @@ export const metadata: Metadata = {
     title: "StellarPay — Lending on Stellar",
     description:
       "Supply, borrow, and monitor positions on Stellar Testnet. Sub-5s finality, sub-cent fees.",
-    images: ["/twitter-card.svg"],
+    images: [{ url: "/twitter-card.png", width: 1200, height: 628, alt: "StellarPay" }],
     creator: "@stellar_pay",
   },
   other: {
     "fc:frame": "vNext",
-    "fc:frame:image": "/og-image.svg",
+    "fc:frame:image": "/og-image.png",
+    "fc:frame:image:aspect_ratio": "1.91:1",
   },
 };
 
@@ -60,7 +71,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <p>© 2026 StellarPay. Built on Stellar.</p>
                 <p>
                   Powered by Soroban · Stellar Testnet ·{" "}
-                  <a className="hover:text-primary" href="https://github.com/Zulu089017/StellarPay-Frontend">GitHub</a>
+                  <a
+                    className="hover:text-primary"
+                    href="https://github.com/Zulu089017/StellarPay-Frontend"
+                  >
+                    GitHub
+                  </a>
                 </p>
               </div>
             </footer>

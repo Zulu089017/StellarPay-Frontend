@@ -97,7 +97,9 @@ export function BridgeWidget() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="bridge-from">From ({mode === "wrap" ? "source token" : "wrapped token"})</Label>
+          <Label htmlFor="bridge-from">
+            From ({mode === "wrap" ? "source token" : "wrapped token"})
+          </Label>
           <Input
             id="bridge-from"
             placeholder="0x… token address"
@@ -128,7 +130,9 @@ export function BridgeWidget() {
           <div className="flex justify-between">
             <span>Destination</span>
             <span className="font-mono">
-              {stellarAddress ? `${stellarAddress.slice(0, 6)}…${stellarAddress.slice(-4)}` : "connect Freighter"}
+              {stellarAddress
+                ? `${stellarAddress.slice(0, 6)}…${stellarAddress.slice(-4)}`
+                : "connect Freighter"}
             </span>
           </div>
           <div className="flex justify-between">

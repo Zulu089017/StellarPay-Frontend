@@ -8,7 +8,8 @@ export default function BridgePage() {
         <div className="mb-6 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">Cross-chain bridge</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Wrap a token from another chain into a Stellar-native wTKN — or unwrap back to your source chain.
+            Wrap a token from another chain into a Stellar-native wTKN — or unwrap back to your
+            source chain.
           </p>
         </div>
         <BridgeWidget />
@@ -27,14 +28,18 @@ export default function BridgePage() {
               <CardDescription>Bridge fee</CardDescription>
               <CardTitle className="text-2xl">—</CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">Set by the bridge contract when deployed</CardContent>
+            <CardContent className="text-xs text-muted-foreground">
+              Set by the bridge contract when deployed
+            </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardDescription>Target chains</CardDescription>
               <CardTitle className="text-2xl">2</CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-muted-foreground">Ethereum · Polygon (planned)</CardContent>
+            <CardContent className="text-xs text-muted-foreground">
+              Ethereum · Polygon (planned)
+            </CardContent>
           </Card>
         </div>
       </div>

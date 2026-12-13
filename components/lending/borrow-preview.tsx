@@ -45,9 +45,7 @@ export function BorrowPreview({
       </div>
 
       <div>
-        <label className="text-xs text-muted-foreground">
-          Amount to borrow ({borrowAsset})
-        </label>
+        <label className="text-xs text-muted-foreground">Amount to borrow ({borrowAsset})</label>
         <input
           type="number"
           value={borrowAmount}

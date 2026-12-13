@@ -56,6 +56,6 @@
 
   <!-- Domain -->
   <text x="600" y="560" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#475569">
-    stellar-payment-gateway.xyz
+    Stellar Testnet · github.com/Zulu089017/StellarPay-Frontend
   </text>
 </svg>

@@ -17,10 +17,11 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run format:check
 ```
 
-All four must pass. Do not skip a test or weaken an assertion to get a green
-run.
+All five must pass. Run `npm run format` to fix style. Do not skip a test or
+weaken an assertion to get a green run.
 
 ## Rules
 

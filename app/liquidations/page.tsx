@@ -6,7 +6,8 @@ export default function LiquidationsPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-semibold tracking-tight">Liquidation monitor</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Positions closest to liquidation. Click <em>Liquidate</em> to repay debt and seize discounted collateral.
+          Positions closest to liquidation. Click <em>Liquidate</em> to repay debt and seize
+          discounted collateral.
         </p>
       </div>
       <LiquidationMonitor />

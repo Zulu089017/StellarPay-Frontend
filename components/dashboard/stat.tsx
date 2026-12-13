@@ -28,7 +28,12 @@ export function Stat({
       </div>
       <p className="text-2xl font-semibold tracking-tight">{value}</p>
       {trend && (
-        <p className={cn("flex items-center gap-1 text-xs", trendUp ? "text-success" : "text-danger")}>
+        <p
+          className={cn(
+            "flex items-center gap-1 text-xs",
+            trendUp ? "text-success" : "text-danger",
+          )}
+        >
           {trendUp ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
           {trend}
         </p>

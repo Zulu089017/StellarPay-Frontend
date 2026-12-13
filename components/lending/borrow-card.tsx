@@ -17,7 +17,9 @@ export function BorrowCard() {
   const [bAmount, setBAmount] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ hash: string; amount: string; asset: string } | null>(null);
+  const [result, setResult] = useState<{ hash: string; amount: string; asset: string } | null>(
+    null,
+  );
   const [healthFactor, setHealthFactor] = useState<number | null>(null);
   const [hfLoading, setHfLoading] = useState(false);
 
@@ -83,7 +85,8 @@ export function BorrowCard() {
       <CardHeader>
         <CardTitle>Borrow</CardTitle>
         <CardDescription>
-          Post additional collateral and draw debt in one Soroban transaction. LTV is enforced on-chain.
+          Post additional collateral and draw debt in one Soroban transaction. LTV is enforced
+          on-chain.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -154,7 +157,9 @@ export function BorrowCard() {
               {hfLoading && <Loader2 className="ml-1 inline h-3 w-3 animate-spin" />}
             </span>
             <span className="inline-flex items-center gap-1">
-              {healthFactor === null || !Number.isFinite(healthFactor) ? "—" : healthFactor.toFixed(2)}
+              {healthFactor === null || !Number.isFinite(healthFactor)
+                ? "—"
+                : healthFactor.toFixed(2)}
               <button
                 type="button"
                 onClick={loadHealth}
@@ -192,7 +197,10 @@ export function BorrowCard() {
           </p>
         )}
         {result && (
-          <div role="status" className="rounded-md border border-success/40 bg-success/5 p-3 text-sm">
+          <div
+            role="status"
+            className="rounded-md border border-success/40 bg-success/5 p-3 text-sm"
+          >
             Borrowed {result.amount} {result.asset}.{" "}
             <a
               className="inline-flex items-center gap-1 text-success underline"

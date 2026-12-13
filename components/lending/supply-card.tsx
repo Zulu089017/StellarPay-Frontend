@@ -15,7 +15,9 @@ export function SupplyCard() {
   const [amount, setAmount] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ hash: string; amount: string; asset: string } | null>(null);
+  const [result, setResult] = useState<{ hash: string; amount: string; asset: string } | null>(
+    null,
+  );
 
   const market = useMemo(() => markets.find((m) => m.asset === asset), [markets, asset]);
   const supplyApy = market?.supplyApy;
@@ -100,7 +102,9 @@ export function SupplyCard() {
           {market && (
             <div className="flex justify-between">
               <span>Total supplied</span>
-              <span>{formatToken(market.totalSupply)} {asset}</span>
+              <span>
+                {formatToken(market.totalSupply)} {asset}
+              </span>
             </div>
           )}
         </div>
@@ -123,7 +127,10 @@ export function SupplyCard() {
           </p>
         )}
         {result && (
-          <div role="status" className="rounded-md border border-success/40 bg-success/5 p-3 text-sm">
+          <div
+            role="status"
+            className="rounded-md border border-success/40 bg-success/5 p-3 text-sm"
+          >
             Supplied {result.amount} {result.asset}.{" "}
             <a
               className="inline-flex items-center gap-1 text-success underline"

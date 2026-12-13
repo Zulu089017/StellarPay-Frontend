@@ -123,7 +123,9 @@ export function PositionCard() {
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
-        {!address && <p className="text-sm text-muted-foreground">Connect Freighter to view your position.</p>}
+        {!address && (
+          <p className="text-sm text-muted-foreground">Connect Freighter to view your position.</p>
+        )}
         {address && loadError && (
           <p role="alert" className="text-sm text-danger">
             {loadError}
@@ -132,7 +134,9 @@ export function PositionCard() {
         {address && position && (
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-md border border-border/60 p-3 text-sm">
-              <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">Collateral</p>
+              <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+                Collateral
+              </p>
               {Object.entries(position.collateral).map(([asset, raw]) => (
                 <div key={asset} className="flex justify-between">
                   <span>{asset}</span>
@@ -244,7 +248,10 @@ export function PositionCard() {
           </p>
         )}
         {result && (
-          <div role="status" className="rounded-md border border-success/40 bg-success/5 p-3 text-sm">
+          <div
+            role="status"
+            className="rounded-md border border-success/40 bg-success/5 p-3 text-sm"
+          >
             {result.kind} {result.detail}.{" "}
             <a
               className="inline-flex items-center gap-1 text-success underline"

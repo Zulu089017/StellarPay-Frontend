@@ -41,8 +41,10 @@ WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
 
 | Variable                                 | Purpose                                                  |
 | ---------------------------------------- | -------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                   | Public URL of the site (canonical and social metadata). Falls back to the Vercel URL |
 | `NEXT_PUBLIC_API_URL`                    | Backend REST base URL (WebSocket URL is derived)         |
-| `NEXT_PUBLIC_STELLAR_RPC`                | Soroban RPC endpoint (`https://soroban-testnet.stellar.org`) |
+| `NEXT_PUBLIC_STELLAR_RPC`                | Soroban JSON-RPC endpoint (`https://soroban-testnet.stellar.org`) |
+| `NEXT_PUBLIC_HORIZON_URL`                | Horizon endpoint for accounts and trustlines (`https://horizon-testnet.stellar.org`). Not the same service as Soroban RPC |
 | `NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE` | `Test SDF Network ; September 2015`                      |
 | `NEXT_PUBLIC_STELLAR_CONTROLLER`         | Deployed `lending_controller` contract ID                |
 | `NEXT_PUBLIC_ETHEREUM_RPC` / `_BRIDGE`   | Source chain RPC + `Bridge` address (placeholder)        |
@@ -50,6 +52,10 @@ WS   {NEXT_PUBLIC_API_URL → ws}/v1/stream
 
 Only `NEXT_PUBLIC_*` values reach the browser. **Never put a secret key in a
 `NEXT_PUBLIC_*` variable.** Wallet keys stay in the wallet extension.
+
+The Content-Security-Policy in `next.config.js` is built from these variables at
+build time. If you add a new backend, RPC or WebSocket host, set it in the env
+before the build, or the browser will block the request.
 
 The current contract ID is the 2026-11-04 testnet deployment
 (`CDEVH2BOD4SMPNEORPO33A47PWN6A2IBAUETSF6U4XJ6FZ7IMMVMYZUI`). To change it,
@@ -117,6 +123,18 @@ lib/            stellar helpers, hooks, utils
 public/         assets + .well-known/stellar.toml (SEP-0001)
 tests/          vitest component tests
 ```
+
+## Security
+
+- `next.config.js` sets a Content-Security-Policy plus `nosniff`, `DENY` frame
+  options, a strict referrer policy, HSTS and a restrictive Permissions-Policy.
+  The CSP allow-list comes from the `NEXT_PUBLIC_*` URLs at build time.
+- `/.well-known/stellar.toml` is the only cross-origin resource, and only that
+  path gets `Access-Control-Allow-Origin: *`.
+- CI runs typecheck, lint, tests, build, dependency review on pull requests, and
+  CodeQL scanning. Dependabot opens grouped security updates weekly.
+- Run `npm audit --omit=dev` before a release. Known open item: the Next.js 14
+  line has advisories that need a planned upgrade to Next 16.
 
 ## Known limitations
 

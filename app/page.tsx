@@ -18,7 +18,6 @@ import { EventFeedPreview } from "@/components/events/event-feed-preview";
 import { StatsOverview } from "@/components/dashboard/stats-overview";
 import { LiveTicker } from "@/components/events/live-ticker";
 
-
 const features = [
   {
     icon: Waypoints,
@@ -119,13 +118,11 @@ export default function Home() {
             </div>
 
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              The fastest way to{" "}
-              <span className="text-gradient">lend and borrow</span>{" "}
-              on Stellar.
+              The fastest way to <span className="text-gradient">lend and borrow</span> on Stellar.
             </h1>
             <p className="mt-6 text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Supply collateral, borrow against it, and earn with sub-cent fees and
-              5-second finality — powered by Soroban smart contracts on Stellar Testnet.
+              Supply collateral, borrow against it, and earn with sub-cent fees and 5-second
+              finality — powered by Soroban smart contracts on Stellar Testnet.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -153,9 +150,7 @@ export default function Home() {
       <section className="border-b border-border/40 py-24">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              How it works
-            </h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
             <p className="mt-4 text-muted-foreground">
               Four simple steps to start lending and borrowing on Stellar Testnet.
             </p>
@@ -192,14 +187,19 @@ export default function Home() {
           </div>
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <Card key={f.title} className="group relative overflow-hidden transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
+              <Card
+                key={f.title}
+                className="group relative overflow-hidden transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+              >
                 <CardHeader>
                   <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
                     <f.icon className="h-6 w-6" />
                   </div>
                   <div className="flex items-center gap-2">
                     <CardTitle className="text-lg">{f.title}</CardTitle>
-                    <Badge variant="outline" className="text-[10px]">{f.highlight}</Badge>
+                    <Badge variant="outline" className="text-[10px]">
+                      {f.highlight}
+                    </Badge>
                   </div>
                   <CardDescription className="text-sm leading-relaxed">{f.desc}</CardDescription>
                 </CardHeader>
@@ -218,8 +218,8 @@ export default function Home() {
                 See every lending action, live.
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Powered by Stellar RPC and our own indexer. Watch supplies, borrows,
-                repayments, and liquidations land on-chain in real-time.
+                Powered by Stellar RPC and our own indexer. Watch supplies, borrows, repayments, and
+                liquidations land on-chain in real-time.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild>

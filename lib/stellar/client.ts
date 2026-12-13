@@ -32,7 +32,8 @@ export function createStellarPay(signer: StellarSigner, address: string): Stella
     evm: {
       ethereum: {
         rpc: process.env.NEXT_PUBLIC_ETHEREUM_RPC ?? "https://eth.llamarpc.com",
-        bridgeAddress: manifest.evm.ethereum?.bridge ?? "0x0000000000000000000000000000000000000000",
+        bridgeAddress:
+          manifest.evm.ethereum?.bridge ?? "0x0000000000000000000000000000000000000000",
       },
       polygon: {
         rpc: process.env.NEXT_PUBLIC_POLYGON_RPC ?? "https://polygon-rpc.com",
@@ -57,7 +58,10 @@ export function toBaseUnits(input: string): bigint {
 }
 
 /** Format 7-decimal base units for display, trimming trailing zeros. */
-export function formatToken(raw: string | bigint | number, maxDecimals = BASE_UNITS_DECIMALS): string {
+export function formatToken(
+  raw: string | bigint | number,
+  maxDecimals = BASE_UNITS_DECIMALS,
+): string {
   let value: bigint;
   try {
     value = BigInt(raw as string | bigint | number);
@@ -89,7 +93,11 @@ export function formatPercent(value: number | null | undefined): string {
   return `${(value * 100).toFixed(2)}%`;
 }
 
-export function explorerTxUrl(hash: string, kind: "stellar" | "evm" = "stellar", chainId?: number): string {
+export function explorerTxUrl(
+  hash: string,
+  kind: "stellar" | "evm" = "stellar",
+  chainId?: number,
+): string {
   if (kind === "stellar") return `https://stellar.expert/explorer/testnet/tx/${hash}`;
   if (chainId === 137) return `https://polygonscan.com/tx/${hash}`;
   return `https://etherscan.io/tx/${hash}`;

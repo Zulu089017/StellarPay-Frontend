@@ -29,9 +29,7 @@ export async function hasTrustline(
     const account = await server.loadAccount(accountId);
     const balance = account.balances.find(
       (b: any) =>
-        b.asset_type !== "native" &&
-        b.asset_code === assetCode &&
-        b.asset_issuer === assetIssuer,
+        b.asset_type !== "native" && b.asset_code === assetCode && b.asset_issuer === assetIssuer,
     );
 
     if (!balance) {
@@ -86,7 +84,10 @@ export async function getTrustlines(
 const MEMO_TEXT_MAX = 28; // bytes
 const MEMO_ID_MAX = BigInt("9223372036854775807"); // max int64
 
-export function validateMemo(memo: string, type: "text" | "id" | "hash" | "return" = "text"): ValidationResult {
+export function validateMemo(
+  memo: string,
+  type: "text" | "id" | "hash" | "return" = "text",
+): ValidationResult {
   if (!memo) return { valid: true };
 
   switch (type) {

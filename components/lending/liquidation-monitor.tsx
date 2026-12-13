@@ -38,9 +38,11 @@ export function LiquidationMonitor({ compact = false }: { compact?: boolean }) {
       return;
     }
     const repay = position.maxRepay[debt[0]] ?? (BigInt(debt[1]) / 2n).toString();
-    if (!window.confirm(
-      `Liquidate ${position.user}?\nRepay ${formatToken(repay)} ${debt[0]} to seize ${collateral[0]} collateral.`,
-    )) {
+    if (
+      !window.confirm(
+        `Liquidate ${position.user}?\nRepay ${formatToken(repay)} ${debt[0]} to seize ${collateral[0]} collateral.`,
+      )
+    ) {
       return;
     }
     setPendingUser(position.user);
@@ -138,7 +140,9 @@ export function LiquidationMonitor({ compact = false }: { compact?: boolean }) {
                         disabled={!address || pendingUser !== null}
                         title={address ? "Liquidate position" : "Connect Freighter to liquidate"}
                       >
-                        {pendingUser === p.user && <Loader2 className="mr-1 h-3 w-3 animate-spin" />}
+                        {pendingUser === p.user && (
+                          <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+                        )}
                         Liquidate
                       </Button>
                     </td>

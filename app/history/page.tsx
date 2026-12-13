@@ -35,7 +35,9 @@ export default function HistoryPage() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Transaction History</h1>
-            <p className="mt-2 text-muted-foreground">Indexed lending and bridge activity for your account.</p>
+            <p className="mt-2 text-muted-foreground">
+              Indexed lending and bridge activity for your account.
+            </p>
           </div>
           <label className="sr-only" htmlFor="history-filter">
             Filter transactions
@@ -67,7 +69,10 @@ export default function HistoryPage() {
             </p>
           )}
           {address && error && (
-            <div className="flex items-center gap-3 rounded-lg border border-danger/40 p-4 text-sm text-danger" role="alert">
+            <div
+              className="flex items-center gap-3 rounded-lg border border-danger/40 p-4 text-sm text-danger"
+              role="alert"
+            >
               <span>Could not load history: {error}</span>
               <Button size="sm" variant="outline" onClick={reload}>
                 Retry
@@ -76,7 +81,8 @@ export default function HistoryPage() {
           )}
           {address && !loading && !error && filtered.length === 0 && (
             <p className="rounded-lg border border-border/40 p-6 text-sm text-muted-foreground">
-              No indexed activity{filter === "all" ? "" : ` of type ${filter}`} for this account yet.
+              No indexed activity{filter === "all" ? "" : ` of type ${filter}`} for this account
+              yet.
             </p>
           )}
           {filtered.map((tx, index) => (
@@ -108,7 +114,9 @@ function HistoryRow({ tx }: { tx: HistoryItem }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-lg border border-border/40 p-4 transition-colors hover:bg-accent/5">
       <div className="flex min-w-0 items-center gap-4">
-        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${colorClass}`}>
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${colorClass}`}
+        >
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
@@ -123,7 +131,9 @@ function HistoryRow({ tx }: { tx: HistoryItem }) {
       </div>
 
       <div className="shrink-0 text-right">
-        <div className={`font-mono text-sm font-medium ${positive ? "text-success" : "text-danger"}`}>
+        <div
+          className={`font-mono text-sm font-medium ${positive ? "text-success" : "text-danger"}`}
+        >
           {positive ? "+" : "-"}
           {formatToken(tx.amount)} {assetLabel === "wrapped" ? "" : assetLabel}
         </div>

@@ -27,7 +27,9 @@ export function SiteHeader() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-background/80 ring-1 ring-border/50 transition-shadow group-hover:shadow-lg group-hover:shadow-stellar/20">
               <Image src="/logo.svg" alt="StellarPay" width={20} height={20} className="h-5 w-5" />
             </span>
-            <span className="bg-gradient-to-r from-stellar to-polygon bg-clip-text text-transparent">StellarPay</span>
+            <span className="bg-gradient-to-r from-stellar to-polygon bg-clip-text text-transparent">
+              StellarPay
+            </span>
           </Link>
           <nav className="hidden gap-1 md:flex">
             {links.map((l) => (
@@ -48,7 +50,13 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 md:flex">
           <WalletConnect />
           <Button asChild size="sm" variant="outline">
-            <a href="https://github.com/Zulu089017/StellarPay-Frontend" target="_blank" rel="noreferrer">GitHub</a>
+            <a
+              href="https://github.com/Zulu089017/StellarPay-Frontend"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </Button>
         </div>
 
@@ -60,7 +68,12 @@ export function SiteHeader() {
         <div className="border-t border-border/40 p-4 md:hidden">
           <div className="flex flex-col gap-2">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm hover:bg-accent/10">
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-3 py-2 text-sm hover:bg-accent/10"
+              >
                 {l.label}
               </Link>
             ))}
