@@ -145,7 +145,7 @@ tests/          vitest component tests
   CodeQL scanning. Dependabot opens grouped security updates weekly and tracks
   the Docker base image.
 - Dependency state: Next.js 16.5.1 / React 19.3.1 / Vitest 5; `npm audit`
-  reports **0 vulnerabilities** as of 2026-12-13.
+  reports **0 vulnerabilities** as of 2026-12-15.
 - Report vulnerabilities through [`SECURITY.md`](SECURITY.md), not public
   issues. Community participation follows
   [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
