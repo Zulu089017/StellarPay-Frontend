@@ -92,7 +92,7 @@ npm run build        # next build
 npm start            # next start
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint . (flat config)
-npm test             # vitest (jsdom, 28 tests)
+npm test             # vitest (jsdom, 36 tests)
 ```
 
 ## Deploy to Vercel

@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useWallet } from "@/components/wallet/wallet-provider";
-import { manifest } from "@/lib/stellar/client";
+import { manifest, toBaseUnits } from "@/lib/stellar/client";
 
 type Mode = "wrap" | "unwrap";
 type Chain = "ethereum" | "polygon";
@@ -26,6 +26,17 @@ function bridgeDeployed(chain: Chain): boolean {
   return !!address && address !== "0x0000000000000000000000000000000000000000";
 }
 
+function amountErrorFor(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    toBaseUnits(trimmed);
+    return null;
+  } catch (err) {
+    return err instanceof Error ? err.message : "Enter a valid amount";
+  }
+}
+
 export function BridgeWidget() {
   const { account } = useWallet();
   const [mode, setMode] = useState<Mode>("wrap");
@@ -35,6 +46,7 @@ export function BridgeWidget() {
 
   const deployed = bridgeDeployed(chain);
   const stellarAddress = account?.kind === "freighter" ? account.publicKey : "";
+  const amountError = amountErrorFor(amount);
 
   return (
     <Card className="relative overflow-hidden">
@@ -123,7 +135,14 @@ export function BridgeWidget() {
             placeholder="0.0"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            aria-invalid={amountError ? true : undefined}
+            aria-describedby={amountError ? "bridge-amount-error" : undefined}
           />
+          {amountError && (
+            <p id="bridge-amount-error" role="alert" className="text-xs text-danger">
+              {amountError}
+            </p>
+          )}
         </div>
 
         <div className="rounded-lg border border-border/60 bg-card/30 p-3 text-xs text-muted-foreground">
