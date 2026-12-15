@@ -60,7 +60,12 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <button className="md:hidden" onClick={() => setOpen((v) => !v)}>
+        <button
+          className="md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
+        >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>

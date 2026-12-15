@@ -64,6 +64,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className={`${inter.variable} font-sans antialiased min-h-screen`}>
         <Providers>
           <div className="relative flex min-h-screen flex-col">
+            <div
+              role="alert"
+              className="border-b border-warning/40 bg-warning/10 px-4 py-2 text-center text-xs text-warning"
+            >
+              Stellar Testnet preview — unaudited software. Do not use real funds.
+            </div>
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <footer className="border-t border-border/40 py-8 text-sm text-muted-foreground">
