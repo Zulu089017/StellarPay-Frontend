@@ -1,0 +1,10 @@
+# CODEOWNERS — default reviewers for StellarPay Frontend
+*                               @ZuLu0890
+/app/                           @ZuLu0890
+/components/                    @ZuLu0890
+/lib/                           @ZuLu0890
+/tests/                         @ZuLu0890
+/public/                        @ZuLu0890
+/next.config.js                 @ZuLu0890
+/.github/                       @ZuLu0890
+SECURITY.md                     @ZuLu0890

@@ -1,6 +1,11 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import {
+  isValidEvmAddress,
+  isValidStellarPublicKey,
+  parseStoredAccount,
+} from "@/lib/wallet-validation";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -67,14 +72,7 @@ function persist(account: WalletAccount | null) {
 
 function restore(): WalletAccount | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed.kind === "freighter" && parsed.publicKey && parsed.network === "testnet") {
-      return parsed;
-    }
-    if (parsed.kind === "ethereum" && parsed.address) return parsed;
-    return null;
+    return parseStoredAccount(localStorage.getItem(STORAGE_KEY));
   } catch {
     return null;
   }
@@ -114,7 +112,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
       if (api.setAllowed) await api.setAllowed();
       const publicKey = unwrap<string>(await api.getPublicKey(), "publicKey");
-      if (!publicKey) throw new Error("Failed to retrieve public key from Freighter.");
+      if (!isValidStellarPublicKey(publicKey)) {
+        throw new Error("Freighter returned an invalid Stellar public key.");
+      }
 
       const rawNetwork = api.getNetwork ? await api.getNetwork() : "TESTNET";
       const networkName = String(unwrap<string>(rawNetwork, "network") ?? rawNetwork);
@@ -148,12 +148,19 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
       const accounts: string[] = await eth.request({ method: "eth_requestAccounts" });
       if (!accounts.length) throw new Error("No accounts authorized.");
+      if (!isValidEvmAddress(accounts[0])) {
+        throw new Error("Wallet returned an invalid EVM address.");
+      }
 
       const chainId: string = await eth.request({ method: "eth_chainId" });
+      const parsedChainId = parseInt(chainId, 16);
+      if (!Number.isInteger(parsedChainId) || parsedChainId <= 0) {
+        throw new Error("Wallet returned an invalid chain id.");
+      }
       const acc: EvmAccount = {
         kind: "ethereum",
         address: accounts[0],
-        chainId: parseInt(chainId, 16),
+        chainId: parsedChainId,
       };
       setAccount(acc);
       persist(acc);
@@ -226,7 +233,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
     const handleAccounts = (accts: string[]) => {
       if (!accts.length) disconnect();
-      else if (account?.kind === "ethereum") {
+      else if (account?.kind === "ethereum" && isValidEvmAddress(accts[0])) {
         const updated = { ...account, address: accts[0] };
         setAccount(updated);
         persist(updated);
